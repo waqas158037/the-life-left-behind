@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <title>The Life Left Behind — mark</title>
+  <!-- Doorway -->
+  <path d="M16 56V27a16 16 0 0 1 32 0v29" stroke="#1c1a17" stroke-width="3.2" stroke-linecap="round"/>
+  <!-- Road narrowing to the horizon -->
+  <path d="M24.5 56 31.2 33h1.6L39.5 56Z" fill="#b8945a"/>
+  <!-- Distant light -->
+  <circle cx="32" cy="26" r="2.6" fill="#b8945a"/>
+</svg>
