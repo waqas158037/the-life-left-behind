@@ -15,7 +15,7 @@ export const legal: Record<"privacy" | "terms" | "refund", LegalDoc> = {
       {
         heading: "Who we are",
         body: [
-          "This website promotes and sells the ebook The Life Left Behind. Orders are handled personally on WhatsApp by the seller, Muhammad Waqas.",
+          "This website is run by Booklo Store, an independent digital bookstore, and sells the ebook The Life Left Behind. Orders are handled personally on WhatsApp by the seller, Muhammad Waqas.",
         ],
       },
       {

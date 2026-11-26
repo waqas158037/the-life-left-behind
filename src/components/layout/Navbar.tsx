@@ -56,8 +56,8 @@ export function Navbar() {
       }`}
     >
       <nav aria-label={t.a11y.mainNav} className="container-x flex h-16 items-center justify-between gap-4 text-ivory md:h-[4.5rem]">
-        <Link href="/#home" className="shrink-0 rounded-md" aria-label="The Life Left Behind — Home">
-          <Logo tone="ivory" className="[&_span.font-display]:text-[0.8rem] sm:[&_span.font-display]:text-[0.95rem]" />
+        <Link href="/#home" className="shrink-0 rounded-md" aria-label={`${site.brandName} — Home`}>
+          <Logo tone="ivory" />
         </Link>
 
         <ul className="hidden items-center gap-7 lg:flex">

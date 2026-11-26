@@ -1,11 +1,12 @@
 import Link from "next/link";
 import type { LegalDoc } from "@/content/legal";
+import { site } from "@/config/site";
 
 export function LegalPage({ doc }: { doc: LegalDoc }) {
   return (
     <article className="bg-paper pt-32 pb-24" lang="en" dir="ltr">
       <div className="container-x max-w-3xl">
-        <p className="tracking-label text-xs text-gold-deep">The Life Left Behind</p>
+        <p className="tracking-label text-xs text-gold-deep">{site.brandName}</p>
         <h1 className="mt-4 font-display text-4xl font-medium text-ink sm:text-5xl">{doc.title}</h1>
         <p className="mt-3 text-sm text-muted">
           Last updated: <time dateTime={doc.updated}>{doc.updated}</time>

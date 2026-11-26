@@ -20,15 +20,16 @@ await mkdir(out, { recursive: true });
 await mkdir(pub, { recursive: true });
 
 const coverSvg = await readFile(path.join(root, "brand", "cover.svg"), "utf8");
-const mark = `
-<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <path d="M16 56V27a16 16 0 0 1 32 0v29" stroke="#f3eadb" stroke-width="3.2" stroke-linecap="round"/>
-  <path d="M24.5 56 31.2 33h1.6L39.5 56Z" fill="#c9a66b"/>
-  <circle cx="32" cy="26" r="2.6" fill="#c9a66b"/>
-</svg>`;
+const mark = await readFile(path.join(root, "brand", "booklo-icon.svg"), "utf8");
+const lockup = (scale = 1) => `<div style="display:flex;align-items:center;gap:${28*scale}px">
+  <div style="width:${190*scale}px">${mark.replace("<svg ", '<svg style="width:100%;height:auto" ')}</div>
+  <div class="sans" style="display:flex;flex-direction:column;align-items:center;line-height:1">
+    <div style="font-size:${120*scale}px;font-weight:800;letter-spacing:-0.03em"><span style="color:#f3eadb">Book</span><span style="color:#ff7a1a">lo</span></div>
+    <div style="font-size:${30*scale}px;font-weight:600;letter-spacing:.55em;padding-left:.55em;color:rgba(243,234,219,.7);margin-top:${8*scale}px">STORE</div>
+  </div></div>`;
 
 const fonts = `<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,400&family=Inter:wght@400;500;600&display=block" rel="stylesheet">`;
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,400&family=Inter:wght@400;500;600;800&display=block" rel="stylesheet">`;
 
 const page = (body, w, h) => `<!doctype html><html><head><meta charset="utf-8">${fonts}
 <style>*{margin:0;padding:0;box-sizing:border-box}html,body{width:${w}px;height:${h}px;overflow:hidden;background:#1c1a17}
@@ -48,7 +49,7 @@ const jobs = [
         <div class="sans" style="font-size:16px;letter-spacing:.28em;color:#c9a66b;text-transform:uppercase;margin-bottom:26px">A story of youth, sacrifice &amp; responsibility</div>
         <div class="serif" style="font-size:72px;font-weight:600;letter-spacing:.06em;line-height:1.02">THE LIFE<br>LEFT BEHIND</div>
         <div class="serif" style="font-style:italic;font-size:26px;line-height:1.45;margin-top:28px;color:#e6d9c4">Some dreams are not abandoned.<br>They are sacrificed for the people we love.</div>
-        <div class="sans" style="margin-top:34px;font-size:20px;font-weight:600;color:#f3eadb">Ebook · PKR 999</div>
+        <div class="sans" style="margin-top:34px;font-size:20px;font-weight:600;color:#f3eadb">Ebook · PKR 999 · <span style="color:#ff7a1a">Booklo Store</span></div>
       </div>
       ${coverImg(330)}
     </div>`,
@@ -81,13 +82,19 @@ const jobs = [
     name: "instagram-profile-1080",
     w: 1080,
     h: 1080,
-    body: `<div style="width:1080px;height:1080px;display:flex;align-items:center;justify-content:center;background:#1c1a17"><div style="width:560px;height:560px">${mark}</div></div>`,
+    body: `<div style="width:1080px;height:1080px;display:flex;align-items:center;justify-content:center;background:#1c1a17"><div style="width:640px">${mark.replace("<svg ", '<svg style="width:100%;height:auto" ')}</div></div>`,
+  },
+  {
+    name: "booklo-logo-dark-1600x600",
+    w: 1600,
+    h: 600,
+    body: `<div style="width:1600px;height:600px;display:flex;align-items:center;justify-content:center;background:#141210">${lockup(1.3)}</div>`,
   },
   {
     name: "logo-512",
     w: 512,
     h: 512,
-    body: `<div style="width:512px;height:512px;display:flex;align-items:center;justify-content:center;background:#1c1a17;border-radius:112px"><div style="width:340px;height:340px">${mark}</div></div>`,
+    body: `<div style="width:512px;height:512px;display:flex;align-items:center;justify-content:center;background:#1c1a17;border-radius:112px"><div style="width:380px">${mark.replace("<svg ", '<svg style="width:100%;height:auto" ')}</div></div>`,
   },
 ];
 
@@ -109,4 +116,5 @@ await sharp(cover).resize(1200, 1800).webp({ quality: 86 }).toFile(path.join(pub
 await sharp(cover).resize(1200, 1800).jpeg({ quality: 86, mozjpeg: true }).toFile(path.join(pub, "cover.jpg"));
 await sharp(path.join(out, "og-image.png")).jpeg({ quality: 88, mozjpeg: true }).toFile(path.join(pub, "og-image.jpg"));
 await sharp(path.join(out, "logo-512.png")).resize(180, 180).png().toFile(path.join(root, "src", "app", "apple-icon.png"));
+await sharp(path.join(out, "logo-512.png")).toFile(path.join(pub, "booklo-logo.png"));
 console.log("✓ public/images/cover.webp, cover.jpg, og-image.jpg, src/app/apple-icon.png");

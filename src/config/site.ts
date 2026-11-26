@@ -2,15 +2,15 @@
  * Site-wide configuration.
  * Change the production URL with the NEXT_PUBLIC_SITE_URL environment variable.
  */
-const rawUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+const rawUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://booklo-store.vercel.app";
 
 export const site = {
   /** Production URL without trailing slash */
   url: rawUrl.replace(/\/+$/, ""),
-  /** Publishing brand / imprint name shown in the footer and logo lockups */
-  brandName: "The Life Left Behind",
+  /** Store name shown in the logo, footer, browser and link previews */
+  brandName: "Booklo Store",
   brandStatement:
-    "An independent literary story about the lives we leave, the people we carry, and the person we become along the way.",
+    "Booklo Store is an independent digital bookstore. Our first release, The Life Left Behind, is a story about the lives we leave, the people we carry, and the person we become along the way.",
   seo: {
     title: "The Life Left Behind | A Story of Youth, Sacrifice & Responsibility",
     titleTemplate: "%s | The Life Left Behind",

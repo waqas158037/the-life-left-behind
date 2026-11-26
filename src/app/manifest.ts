@@ -4,7 +4,7 @@ import { site } from "@/config/site";
 export default function manifest(): MetadataRoute.Manifest {
   return {
     name: site.brandName,
-    short_name: "Life Left Behind",
+    short_name: "Booklo",
     description: site.seo.description,
     start_url: "/",
     display: "standalone",

@@ -1,6 +1,8 @@
-# THE LIFE LEFT BEHIND — Official Ebook Website
+# Booklo Store — THE LIFE LEFT BEHIND
 
-A premium one-page website for the ebook **THE LIFE LEFT BEHIND**, with a manual WhatsApp ordering flow
+Live URL: **https://booklo-store.vercel.app**
+
+Booklo Store's premium one-page website for the ebook **THE LIFE LEFT BEHIND**, with a manual WhatsApp ordering flow
 (EasyPaisa / JazzCash / SadaPay), English / Hindi / Urdu (RTL) interface, and a dedicated `/thank-you`
 order-instructions page.
 
@@ -65,7 +67,7 @@ Everything editable lives in one place — nothing is hard-coded inside componen
 
 | What | File |
 | --- | --- |
-| Site URL, SEO title/description/keywords, nav, legal links | `src/config/site.ts` |
+| Store name (Booklo Store), site URL, SEO title/description/keywords, nav, legal links | `src/config/site.ts` |
 | Book title, **price**, editions, cover image | `src/config/book.ts` |
 | **WhatsApp number**, seller name, **wallets** (EasyPaisa / JazzCash / SadaPay), **Instagram URL** | `src/config/contact.ts` |
 | WhatsApp message wording | `src/lib/whatsapp.ts` |
@@ -74,13 +76,13 @@ Everything editable lives in one place — nothing is hard-coded inside componen
 | Reader reflections (testimonials) | `src/content/reflections.ts` — **real, permitted quotes only** |
 | Privacy / Terms / Refund text | `src/content/legal.ts` |
 | Colours & fonts | `src/app/globals.css` (`@theme`) and `src/app/layout.tsx` |
-| Cover / logo artwork | `brand/cover.svg`, `brand/logo.svg`, `src/app/icon.svg` |
+| Cover / logo artwork | `brand/cover.svg`, `brand/booklo-icon.svg`, `src/components/brand/Logo.tsx`, `src/app/icon.svg` (original: `brand/booklo-logo-original.png`) |
 
 ### Environment variables
 
 | Variable | Required | Purpose |
 | --- | --- | --- |
-| `NEXT_PUBLIC_SITE_URL` | yes, in production | Canonical URL, Open Graph, sitemap, robots. No trailing slash. |
+| `NEXT_PUBLIC_SITE_URL` | recommended | Canonical URL, Open Graph, sitemap, robots. No trailing slash. Defaults to `https://booklo-store.vercel.app`. |
 | `NEXT_PUBLIC_INSTAGRAM_URL` | optional | Overrides the Instagram URL in `contact.ts`. Until set, the site shows "Instagram link coming soon" instead of a broken link. |
 
 No secrets are needed — there is no payment gateway.

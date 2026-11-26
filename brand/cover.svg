@@ -155,10 +155,10 @@
     <text x="800" y="2194">They are sacrificed for the people we love.</text>
   </g>
 
-  <!-- Imprint mark -->
-  <g transform="translate(776 2262) scale(0.75)">
-    <path d="M16 56V27a16 16 0 0 1 32 0v29" fill="none" stroke="#efe3cf" stroke-width="3.2" stroke-linecap="round"/>
-    <path d="M24.5 56 31.2 33h1.6L39.5 56Z" fill="#c9a66b"/>
-    <circle cx="32" cy="26" r="2.6" fill="#c9a66b"/>
+  <!-- Imprint mark: Booklo Store -->
+  <g transform="translate(768 2256) scale(1)">
+    <path d="M31 40C25 34.5 16 32.6 8 34.2V9.2C16.4 7.4 25.6 9.6 31 15.4Z" fill="none" stroke="#efe3cf" stroke-width="2.4" stroke-linejoin="round"/>
+    <path d="M33 15.4C38.4 9.6 47.6 7.4 56 9.2V34.2C48 32.6 39 34.5 33 40Z" fill="#ff7a1a"/>
+    <path d="M3.5 37.5C13.5 35.2 25 37.2 32 44C39 37.2 50.5 35.2 60.5 37.5" fill="none" stroke="#efe3cf" stroke-width="2.4" stroke-linecap="round"/>
   </g>
 </svg>
